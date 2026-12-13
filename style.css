@@ -30,3 +30,25 @@ button{
 [hidden] {
     display: none;
 }
+
+
+.stars {
+  display: inline-flex;
+  flex-direction: row-reverse; /* звёзды в DOM от 5 к 1, визуально — от 1 к 5 */
+  gap: 4px;
+  margin-top: 8px;
+}
+.star {
+  font-size: 30px;
+  color: #c9c9d4;   /* неактивная */
+  cursor: pointer;
+  user-select: none;
+  transition: transform .15s ease, color .15s ease;
+}
+.star:hover { transform: scale(1.2); }
+.star.active { color: #f5b301; }  /* выбранная */
+.rating-hint {
+  font-size: 14px;
+  color: #777;
+  margin-left: 8px;
+}

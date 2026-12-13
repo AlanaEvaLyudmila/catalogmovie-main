@@ -176,6 +176,7 @@ function renderMovies(){
         deletebtn.textContent = "X";
 
         card.append(title, info, deletebtn, watched, editBtn);
+        card.append(createRating(movie));
 
         deletebtn.addEventListener("click",() => {
             // movies.splice(index, 1);
@@ -183,11 +184,73 @@ function renderMovies(){
             renderMovies();
             saveMovies();
         });
-
         movieList.append(card);
 
         emptyMessage.hidden = movies.length > 0;
     })
 }
+
+
+
+
+// ===== Рейтинг: 5 звёзд для каждого фильма =====
+
+const RATING_PREFIX = "rating-";
+
+function plural(n) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return "звезда";
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "звезды";
+  return "звёзд";
+}
+
+function createRating(movie) {
+  const box = document.createElement("div");
+  box.className = "stars";
+
+  for (let value = 5; value >= 1; value--) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.dataset.value = value;
+    star.textContent = "★";
+    box.appendChild(star);
+  }
+
+  const storageKey = RATING_PREFIX + movie.id;
+
+  const paint = () => {
+    const current = parseInt(localStorage.getItem(storageKey), 10) || 0;
+    box.querySelectorAll(".star").forEach(star => {
+      star.classList.toggle("active", Number(star.dataset.value) <= current);
+    });
+  };
+
+  const setRating = (value) => {
+    const current = parseInt(localStorage.getItem(storageKey), 10) || 0;
+    const next = (value === current) ? 0 : value; // повторное нажатие снимает
+    if (next) localStorage.setItem(storageKey, String(next));
+    else localStorage.removeItem(storageKey);
+    paint();
+  };
+
+  box.addEventListener("click", (e) => {
+    const star = e.target.closest(".star");
+    if (star) setRating(Number(star.dataset.value));
+  });
+  box.addEventListener("mouseover", (e) => {
+  const star = e.target.closest(".star");
+  if (!star) return;
+  const value = Number(star.dataset.value);
+  box.querySelectorAll(".star").forEach(s => {
+    s.classList.toggle("active", Number(s.dataset.value) <= value);
+  });
+});
+
+  box.addEventListener("mouseleave", paint);
+
+  paint();
+  return box;
+}
+
 
 renderMovies();
