@@ -40,3 +40,19 @@ button{
 .star.active {
     color: gold;
 }
+
+.reviews-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid lightgray;
+}
+
+.reviews-section li {
+    margin: 5px 0;
+}
+
+.reviews-section li button {
+    padding: 4px 8px;
+    background-color: #e06c75;
+    font-size: 12px;
+}
