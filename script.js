@@ -21,6 +21,8 @@ const collectionForm = document.querySelector("#collectionForm");
 const collectionNameInput = document.querySelector("#collectionName");
 const collectionsList = document.querySelector("#collectionsList");
 
+const statsBody = document.querySelector("#statsBody");
+
 let editingMovie = null;
 
 
@@ -418,6 +420,7 @@ function renderMovies(){
     });
 
     emptyMessage.hidden = movies.length > 0;
+    renderStats(filteredMovies);
 }
 
 
@@ -511,6 +514,64 @@ function updateCollectionFilter() {
     collectionFilter.value = currentValue;
     if (collectionFilter.value === "") {
         collectionFilter.value = "all";
+    }
+}
+
+function renderStats(moviesList) {
+    statsBody.innerHTML = "";
+
+    const genres = ["Фэнтези", "Драма", "Триллер", "Комедия"];
+
+    for (let i = 0; i < genres.length; i++) {
+        const currentGenre = genres[i];
+
+        let totalMovies = 0;
+        let ratedMovies = 0;
+        let ratingSum = 0;
+        let totalReviews = 0;
+
+        for (let j = 0; j < moviesList.length; j++) {
+            const movie = moviesList[j];
+
+            if (movie.genre === currentGenre) {
+                totalMovies++;
+
+                const rating = movie.rating || 0;
+                if (rating > 0) {
+                    ratedMovies++;
+                    ratingSum = ratingSum + rating;
+                }
+
+                if (movie.reviews) {
+                    totalReviews = totalReviews + movie.reviews.length;
+                }
+            }
+        }
+
+        let averageRating = "0";
+        if (ratedMovies > 0) {
+            averageRating = (ratingSum / ratedMovies).toFixed(1);//toFixed(1) округляет до 1 знака после запятой
+        }
+
+        const tr = document.createElement("tr");
+
+        const tdGenre = document.createElement("td");
+        tdGenre.textContent = currentGenre;
+
+        const tdTotal = document.createElement("td");
+        tdTotal.textContent = totalMovies;
+
+        const tdRated = document.createElement("td");
+        tdRated.textContent = ratedMovies;
+
+        const tdAverage = document.createElement("td");
+        tdAverage.textContent = averageRating;
+
+        const tdReviews = document.createElement("td");
+        tdReviews.textContent = totalReviews;
+
+        tr.append(tdGenre, tdTotal, tdRated, tdAverage, tdReviews);
+        statsBody.append(tr);
     }
 }
 
