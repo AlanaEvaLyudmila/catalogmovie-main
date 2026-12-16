@@ -30,3 +30,45 @@ button{
 [hidden] {
     display: none;
 }
+
+.star {
+    font-size: 24px;
+    color: lightgray;
+    cursor: pointer;
+}
+
+.star.active {
+    color: gold;
+}
+
+.reviews-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid lightgray;
+}
+
+.reviews-section li {
+    margin: 5px 0;
+}
+
+.reviews-section li button {
+    padding: 4px 8px;
+    background-color: #e06c75;
+    font-size: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
