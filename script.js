@@ -70,7 +70,8 @@ form.addEventListener("submit", function(event){
         title: title,
         year: year,
         genre: genre,
-        watched: false
+        watched: false,
+        rating: null
         };
         movies.push(movie);
     };
@@ -175,7 +176,33 @@ function renderMovies(){
 
         deletebtn.textContent = "X";
 
-        card.append(title, info, deletebtn, watched, editBtn);
+        const starsContainer = document.createElement("div");
+        starsContainer.classList.add("stars");
+
+        for (let i = 1; i <= 5; i++) {
+            const star = document.createElement("span");
+            star.classList.add("star");
+            star.textContent = "★";
+            star.dataset.value = i;
+
+            if (movie.rating && i <= movie.rating) {
+                star.classList.add("active");
+            }
+
+            star.addEventListener("click", function () {
+                if (movie.rating === i) {
+                    movie.rating = null;
+                } else {
+                    movie.rating = i;
+                }
+                saveMovies();
+                renderMovies();
+            });
+
+            starsContainer.append(star);
+        }
+
+        card.append(title, starsContainer, info, deletebtn, watched, editBtn);
 
         deletebtn.addEventListener("click",() => {
             // movies.splice(index, 1);
