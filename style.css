@@ -30,3 +30,35 @@ button{
 [hidden] {
     display: none;
 }
+
+.rating-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+}
+
+.stars{
+    display: inline-flex;
+    gap: 2px;
+}
+
+.star{
+    background: none;
+    color: #c7c7c7;
+    font-size: 24px;
+    line-height: 1;
+    padding: 0 2px;
+    margin: 0;
+    border-radius: 4px;
+}
+
+.star.active,
+.star:hover{
+    color: #f5b301;
+}
+
+.rating-text{
+    font-size: 14px;
+    color: #837d7d;
+}
