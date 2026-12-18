@@ -127,3 +127,70 @@ button.link-btn{
     background: #f4f4f4;
     border-radius: 6px;
 }
+
+.movie-collections{
+    margin: 8px 0;
+}
+
+.movie-collections summary{
+    cursor: pointer;
+}
+
+.collection-check{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+.collection-check input{
+    margin: 0;
+    padding: 0;
+}
+
+.collection-card{
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.collection-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.collection-header h3{
+    margin: 0;
+}
+
+.collection-count{
+    font-size: 14px;
+    color: #555;
+}
+
+.collection-movies{
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.collection-movies li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background: #f4f4f4;
+    border-radius: 6px;
+}
+
+.error{
+    color: #c0392b;
+}
