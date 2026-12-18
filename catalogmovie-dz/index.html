@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+</head>
+<body>
+    <main>
+        <h1>MovieHub</h1>
+        <p>Мой каталог фильмов</p>
+
+        <h2>Добавление фильма</h2>
+
+        <form id="movieForm">
+            <input id="title" type="text" placeholder="Название фильма">
+            <input id="year" type="number" min="1800" max="2100">
+            <select id="genre">
+                <option value="Фэнтези">Фэнтези</option>
+                <option value="Драма">Драма</option>
+                <option value="Триллер">Триллер</option>
+                <option value="Комедия">Комедия</option>
+            </select>
+            <button type="submit">Добавить фильм</button>
+        </form>
+
+        <h2>Каталог фильмов</h2>
+
+        <input id="movieSearch" type="search" placeholder="Поиск фильма...">
+
+        <select id="genreFilter">
+            <option value="all">Все жанры</option>
+            <option value="Фэнтези">Фэнтези</option>
+            <option value="Драма">Драма</option>
+            <option value="Триллер">Триллер</option>
+            <option value="Комедия">Комедия</option>
+        </select>
+
+        <select id="watchedFilter">
+            <option value="all">Все фильмы</option>
+            <option value="watched">Просмотренные</option>
+            <option value="unwatched">Не просмотренные</option>
+        </select>
+
+        <button id="resetFilter" type="button">Сбросить фильтры</button>
+
+        <div id="movieList"></div>
+        <p id="emptyMessage">Фильмов пока нет. Добавьте первый!</p>
+    </main>
+</body>
+</html>
