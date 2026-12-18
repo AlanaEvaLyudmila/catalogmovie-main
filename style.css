@@ -62,3 +62,68 @@ button{
     font-size: 14px;
     color: #837d7d;
 }
+
+button.danger{
+    background-color: rgb(209, 56, 56);
+}
+
+button.danger.small{
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+button.link-btn{
+    background: none;
+    color: #0f52aa;
+    padding: 4px 0;
+    margin: 0;
+    text-decoration: underline;
+    font-size: 15px;
+}
+
+.muted{
+    color: #777;
+    font-size: 14px;
+}
+
+.reviews{
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #bbb;
+}
+
+.review-form{
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.review-form input{
+    flex: 1;
+    margin: 0;
+    padding: 8px;
+}
+
+.review-form button{
+    margin: 0;
+    padding: 8px 14px;
+}
+
+.review-list{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.review-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background: #f4f4f4;
+    border-radius: 6px;
+}
