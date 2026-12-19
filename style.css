@@ -1,18 +1,20 @@
-body{
+body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-main{
+main {
     max-width: 1000px;
     margin: 40px auto;
 }
 
-input,select,button{
+input,
+select,
+button {
     padding: 10px;
     margin: 5px;
 }
 
-button{
+button {
     background-color: rgb(137, 221, 137);
     color: white;
     cursor: pointer;
@@ -20,7 +22,7 @@ button{
     border-radius: 6px;
 }
 
-.movie-card{
+.movie-card {
     padding: 10px;
     border: 1px solid black;
     border-radius: 6px;
@@ -29,4 +31,186 @@ button{
 
 [hidden] {
     display: none;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+}
+
+.stars {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.star {
+    background: none;
+    color: #c7c7c7;
+    font-size: 24px;
+    line-height: 1;
+    padding: 0 2px;
+    margin: 0;
+    border-radius: 4px;
+}
+
+.star.active,
+.star:hover {
+    color: #f5b301;
+}
+
+.rating-text {
+    font-size: 14px;
+    color: #837d7d;
+}
+
+button.danger {
+    background-color: rgb(209, 56, 56);
+}
+
+button.danger.small {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+button.link-btn {
+    background: none;
+    color: #0f52aa;
+    padding: 4px 0;
+    margin: 0;
+    text-decoration: underline;
+    font-size: 15px;
+}
+
+.muted {
+    color: #777;
+    font-size: 14px;
+}
+
+.reviews {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #bbb;
+}
+
+.review-form {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.review-form input {
+    flex: 1;
+    margin: 0;
+    padding: 8px;
+}
+
+.review-form button {
+    margin: 0;
+    padding: 8px 14px;
+}
+
+.review-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background: #f4f4f4;
+    border-radius: 6px;
+}
+
+.movie-collections {
+    margin: 8px 0;
+}
+
+.movie-collections summary {
+    cursor: pointer;
+}
+
+.collection-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+.collection-check input {
+    margin: 0;
+    padding: 0;
+}
+
+.collection-card {
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.collection-header h3 {
+    margin: 0;
+}
+
+.collection-count {
+    font-size: 14px;
+    color: #555;
+}
+
+.collection-movies {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.collection-movies li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background: #f4f4f4;
+    border-radius: 6px;
+}
+
+.error {
+    color: #c0392b;
+}
+
+#statsTable {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 700px;
+    margin: 10px 0;
+}
+
+#statsTable th,
+#statsTable td {
+    border: 1px solid black;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+#statsTable th {
+    background: #b8def3;
 }
