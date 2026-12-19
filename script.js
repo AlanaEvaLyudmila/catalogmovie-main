@@ -20,6 +20,10 @@ const collectionNameInput = document.querySelector("#collectionName");
 const collectionMessage = document.querySelector("#collectionMessage");
 const collectionList = document.querySelector("#collectionList");
 const emptyCollections = document.querySelector("#emptyCollections");
+
+const ratingFilter = document.querySelector("#ratingFilter");
+const collectionFilter = document.querySelector("#collectionFilter");
+
 // sessionStorage.setItem("nameuser", "Анна Иванова");
 
 // const name = sessionStorage.getItem("nameuser");
@@ -35,7 +39,8 @@ resetButton.addEventListener("click", function () {
     searchInput.value = "";
     genreFilter.value = "all";
     watchedFilter.value = "all";
-
+    ratingFilter.value = "all";
+    collectionFilter.value = "all";
     renderMovies();
 });
 
@@ -51,6 +56,8 @@ searchInput.addEventListener("input", function () {
     renderMovies();
 })
 
+ratingFilter.addEventListener("change", renderMovies);
+collectionFilter.addEventListener("change", renderMovies);
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -81,14 +88,10 @@ form.addEventListener("submit", function (event) {
         };
         movies.push(movie);
     };
-
-
     saveMovies();
     renderMovies();
 
     form.reset();
-
-
 });
 
 collectionForm.addEventListener("submit", function (event) {
@@ -126,6 +129,15 @@ function saveMovies() {
     localStorage.setItem("movies", JSON.stringify(movies));
 }
 
+function normalizeReview(raw) {
+    const r = raw && typeof raw === "object" ? raw : {};
+    return {
+        id: typeof r.id === "string" && r.id ? r.id : crypto.randomUUID(),
+        text: typeof r.text === "string" ? r.text : "",
+        createdAt: typeof r.createdAt === "number" ? r.createdAt : Date.now()
+    };
+}
+
 function receiveMovies(raw) {
     const { id, title, year, genre, watched, rating: r, reviews: rawReviews = [], collectionIds } = raw ?? {};
 
@@ -133,8 +145,10 @@ function receiveMovies(raw) {
         const n = Number(v);
         return Number.isInteger(n) && n >= 1 && n <= 5 ? n : 0;
     };
-    const cleanReviews = Array.isArray(rawReviews) ? rawReviews.filter(rev => rev && typeof rev.text === "string").map(rolledReviews) : [];
-
+    const cleanReviews = Array.isArray(rawReviews) ? rawReviews
+        .filter(rev => rev && typeof rev.text === "string")
+        .map(normalizeReview)
+        : [];
     const cleanCollectionIds = Array.isArray(collectionIds)
         ? [...new Set(collectionIds.filter(id => typeof id === "string"))]
         : [];
@@ -146,7 +160,8 @@ function receiveMovies(raw) {
         genre: genre || "",
         watched: Boolean(watched),
         rating: cleanRating(r),
-        reviews: cleanReviews
+        reviews: cleanReviews,
+        collectionIds: cleanCollectionIds
     };
 }
 
@@ -209,6 +224,9 @@ function renderMovies() {
     const selectedGenre = genreFilter.value;
     const selectedStatus = watchedFilter.value;
 
+    const selectedRating = ratingFilter.value || "all";
+    const selectedCollection = collectionFilter.value || "all";
+
     const filteredMovies = movies.filter(function (movie) {
 
         const matchesSearch = movie.title.toLowerCase().includes(text);
@@ -219,7 +237,25 @@ function renderMovies() {
             (selectedStatus === "watched" && movie.watched) ||
             (selectedStatus === "unwatched" && !movie.watched);
 
-        return matchesSearch && matchesGenre && matchesStatus;
+        let matchesRating = true;
+        if (selectedRating === "none") {
+            matchesRating = movie.rating === 0;
+        } else if (selectedRating === "3") {
+            matchesRating = movie.rating >= 3;
+        } else if (selectedRating === "4") {
+            matchesRating = movie.rating >= 4;
+        } else if (selectedRating === "5") {
+            matchesRating = movie.rating === 5;
+        }
+
+        let matchesCollection = true;
+        if (selectedCollection === "none") {
+            matchesCollection = movie.collectionIds.length === 0;
+        } else if (selectedCollection !== "all") {
+            matchesCollection = movie.collectionIds.includes(selectedCollection);
+        }
+
+        return matchesSearch && matchesGenre && matchesStatus && matchesRating && matchesCollection;
     });
 
     filteredMovies.forEach(function (movie) {
@@ -443,6 +479,7 @@ function createCollections(movie) {
             saveMovies();
             renderMovies();
             renderCollections();
+            renderCollectionFilterOptions();
         });
 
         const span = document.createElement("span");
@@ -503,6 +540,7 @@ function renderCollections() {
             saveCollections();
             saveMovies();
             renderCollections();
+            renderCollectionFilterOptions();
             renderMovies();
         });
 
@@ -545,5 +583,31 @@ function renderCollections() {
         collectionList.append(card);
     });
 }
+renderCollectionFilterOptions();
 renderCollections();
 renderMovies();
+
+function renderCollectionFilterOptions() {
+    const current = collectionFilter.value;
+    collectionFilter.innerHTML = "";
+
+    const allOption = document.createElement("option");
+    allOption.value = "all";
+    allOption.textContent = "Все фильмы";
+
+    const noneOption = document.createElement("option");
+    noneOption.value = "none";
+    noneOption.textContent = "Без подборки";
+
+    collectionFilter.append(allOption, noneOption);
+
+    collections.forEach(function (collection) {
+        const option = document.createElement("option");
+        option.value = collection.id;
+        option.textContent = collection.name;
+        collectionFilter.append(option);
+    });
+
+    const stillExists = [...collectionFilter.options].some(o => o.value === current);
+    collectionFilter.value = stillExists ? current : "all";
+}
