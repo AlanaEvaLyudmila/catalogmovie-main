@@ -24,6 +24,8 @@ const emptyCollections = document.querySelector("#emptyCollections");
 const ratingFilter = document.querySelector("#ratingFilter");
 const collectionFilter = document.querySelector("#collectionFilter");
 
+const statsBody = document.querySelector("#statsBody");
+
 // sessionStorage.setItem("nameuser", "Анна Иванова");
 
 // const name = sessionStorage.getItem("nameuser");
@@ -34,6 +36,7 @@ let editingMovie = null;
 const rolledReviews = new Set();
 const openMovieCollections = new Set();
 const expandedCollections = new Set();
+const GENRES = ["Фэнтези", "Драма", "Триллер", "Комедия"];
 
 resetButton.addEventListener("click", function () {
     searchInput.value = "";
@@ -120,7 +123,7 @@ collectionForm.addEventListener("submit", function (event) {
     collections.push({ id: crypto.randomUUID(), name: name });
     saveCollections();
     collectionNameInput.value = "";
-
+    renderCollectionFilterOptions();
     renderCollections();
     renderMovies();
 });
@@ -264,6 +267,7 @@ function renderMovies() {
 
     emptyMessage.hidden = filteredMovies.length > 0;
     emptyMessage.textContent = movies.length === 0 ? "Фильмов пока нет. Добавьте первый!" : "Ничего не найдено по заданным фильтрам.";
+    renderStats(filteredMovies);
 }
 
 function createMovieCard(movie) {
@@ -583,9 +587,7 @@ function renderCollections() {
         collectionList.append(card);
     });
 }
-renderCollectionFilterOptions();
-renderCollections();
-renderMovies();
+
 
 function renderCollectionFilterOptions() {
     const current = collectionFilter.value;
@@ -611,3 +613,43 @@ function renderCollectionFilterOptions() {
     const stillExists = [...collectionFilter.options].some(o => o.value === current);
     collectionFilter.value = stillExists ? current : "all";
 }
+
+function renderStats(filteredMovies) {
+    statsBody.innerHTML = "";
+
+    const genreSet = new Set(GENRES);
+    filteredMovies.forEach(function (movie) {
+        if (movie.genre) genreSet.add(movie.genre);
+    });
+
+    genreSet.forEach(function (genre) {
+        const genreMovies = filteredMovies.filter(m => m.genre === genre);
+        const ratedMovies = genreMovies.filter(m => m.rating > 0);
+        const reviewsCount = genreMovies.reduce((sum, m) => sum + m.reviews.length, 0);
+
+        const average = ratedMovies.length > 0
+            ? ratedMovies.reduce((sum, m) => sum + m.rating, 0) / ratedMovies.length
+            : null;
+
+        const row = document.createElement("tr");
+        const values = [
+            genre,
+            String(genreMovies.length),
+            String(ratedMovies.length),
+            average === null ? "—" : average.toFixed(2),
+            String(reviewsCount)
+        ];
+
+        values.forEach(function (value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+        });
+
+        statsBody.append(row);
+    });
+}
+
+renderCollectionFilterOptions();
+renderCollections();
+renderMovies();

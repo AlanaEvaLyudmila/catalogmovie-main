@@ -196,3 +196,21 @@ button.link-btn {
 .error {
     color: #c0392b;
 }
+
+#statsTable {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 700px;
+    margin: 10px 0;
+}
+
+#statsTable th,
+#statsTable td {
+    border: 1px solid black;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+#statsTable th {
+    background: #b8def3;
+}
