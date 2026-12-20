@@ -11,6 +11,10 @@ const emptyMessage = document.querySelector("#emptyMessage");
 const searchInput = document.querySelector("#movieSearch");
 const genreFilter = document.querySelector("#genreFilter");
 const watchedFilter = document.querySelector("#watchedFilter");
+
+const ratingFilter = document.querySelector("#ratingFilter");
+const collectionFilter = document.querySelector("#collectionFilter");
+
 const resetButton = document.querySelector("#resetFilter");
 
 const collectionForm = document.querySelector("#collectionForm");
@@ -25,12 +29,16 @@ resetButton.addEventListener("click", function () {
     searchInput.value = "";
     genreFilter.value = "all";
     watchedFilter.value = "all";
+    ratingFilter.value = "all";
+    collectionFilter.value = "all";
 
     renderMovies();
 });
 
 genreFilter.addEventListener("change", renderMovies);
 watchedFilter.addEventListener("change", renderMovies);
+ratingFilter.addEventListener("change", renderMovies);
+collectionFilter.addEventListener("change", renderMovies);
 searchInput.addEventListener("input", renderMovies);
 
 form.addEventListener("submit", function (event) {
@@ -442,6 +450,8 @@ function renderMovies() {
     const text = searchInput.value.toLowerCase();
     const selectedGenre = genreFilter.value;
     const selectedStatus = watchedFilter.value;
+    const selectedRating = ratingFilter.value;
+    const selectedCollection = collectionFilter.value;
 
     const filteredMovies = movies.filter(function (movie) {
         const matchesSearch = movie.title.toLowerCase().includes(text);
@@ -451,7 +461,21 @@ function renderMovies() {
             (selectedStatus === "watched" && movie.watched) ||
             (selectedStatus === "unwatched" && !movie.watched);
 
-        return matchesSearch && matchesGenre && matchesStatus;
+        const rating = movie.rating || 0;
+        const matchesRating =
+            selectedRating === "all" ||
+            (selectedRating === "none" && rating === 0) ||
+            (selectedRating === "3" && rating >= 3) ||
+            (selectedRating === "4" && rating >= 4) ||
+            (selectedRating === "5" && rating === 5);
+
+        const inCollection = collections.some(c => c.movieIds.includes(movie.id));
+        const matchesCollection =
+            selectedCollection === "all" ||
+            (selectedCollection === "none" && !inCollection) ||
+            (selectedCollection === "custom" && inCollection);
+
+        return matchesSearch && matchesGenre && matchesStatus && matchesRating && matchesCollection;
     });
 
     filteredMovies.forEach(function (movie) {
