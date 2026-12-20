@@ -70,7 +70,8 @@ form.addEventListener("submit", function(event){
         title: title,
         year: year,
         genre: genre,
-        watched: false
+        watched: false,
+        rating: 0
         };
         movies.push(movie);
     };
@@ -81,7 +82,7 @@ form.addEventListener("submit", function(event){
 
     form.reset();
 
-    
+
 });
 
 
@@ -99,8 +100,18 @@ function loadMovies(){
 
     try {
         const data = JSON.parse(saved);
-        
-        return Array.isArray(data) ? data: [];
+
+        if (!Array.isArray(data)){
+            return [];
+        }
+
+        data.forEach(function(movie){
+            if (movie.rating === undefined){
+                movie.rating = 0;
+            }
+        });
+
+        return data;
     }
 
     catch(error){
@@ -110,15 +121,45 @@ function loadMovies(){
 
 }
 
+
 let movies = loadMovies();
+
+function createStars(movie){
+    const stars = document.createElement("div");
+
+    for (let i = 1; i <= 5; i++){
+        const star = document.createElement("button");
+        star.type = "button";
+        star.textContent = "★";
+        star.classList.add("star");
+
+        if (i <= movie.rating){
+            star.classList.add("active");
+        }
+
+        star.addEventListener("click", function(){
+            if (movie.rating === i){
+                movie.rating = 0;
+            }
+            else {
+                movie.rating = i;
+            }
+
+            saveMovies();
+            renderMovies();
+        });
+
+        stars.append(star);
+    }
+
+    return stars;
+}
 
 
 function renderMovies(){
     movieList.innerHTML = "";
 
-    const editBtn = document.createElement("button");
 
-    
     const text = searchInput.value.toLowerCase();
 
     const selectedGenre = genreFilter.value;
@@ -130,7 +171,7 @@ function renderMovies(){
 
         const matchesGenre = selectedGenre === "all" || movie.genre === selectedGenre;
 
-        const matchesStatus = selectedStatus === "all" || 
+        const matchesStatus = selectedStatus === "all" ||
         (selectedStatus === "watched" && movie.watched) ||
         (selectedStatus === "unwatched" && !movie.watched);
 
@@ -152,6 +193,8 @@ function renderMovies(){
 
         const watched = document.createElement("button");
 
+        const editBtn = document.createElement("button");
+
         editBtn.textContent = "Редактировать";
 
         editBtn.addEventListener("click", function(){
@@ -170,24 +213,26 @@ function renderMovies(){
         watched.addEventListener("click", function(){
             movie.watched = !movie.watched;
 
+            saveMovies();
             renderMovies();
         })
 
         deletebtn.textContent = "X";
 
-        card.append(title, info, deletebtn, watched, editBtn);
+        card.append(title, info, createStars(movie), deletebtn, watched, editBtn);
 
         deletebtn.addEventListener("click",() => {
             // movies.splice(index, 1);
             movies = movies.filter(m => m.id !== movie.id);
-            renderMovies();
+
             saveMovies();
+            renderMovies();
         });
 
         movieList.append(card);
-
-        emptyMessage.hidden = movies.length > 0;
     })
+
+    emptyMessage.hidden = movies.length > 0;
 }
 
 renderMovies();
