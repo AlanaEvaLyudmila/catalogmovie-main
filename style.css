@@ -54,3 +54,6 @@ button{
 }
 .hidden { display: none; }
 
+.collection-item { margin: 8px 0; }
+.collection-controls { display: flex; gap: 8px; margin-top: 8px; }
+
