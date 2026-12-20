@@ -13,6 +13,9 @@ const searchInput = document.querySelector('#movieSearch');
 const genreFilter = document.querySelector('#genreFilter');
 const watchedFilter = document.querySelector('#watchedFilter');
 
+const ratingFilter = document.querySelector('#ratingFilter');
+const collectionFilter = document.querySelector('#collectionFilter');
+
 const resetButton = document.querySelector('#resetFilter');
 
 
@@ -30,6 +33,8 @@ resetButton.addEventListener("click", function(){
     searchInput.value = "";
     genreFilter.value = "all";
     watchedFilter.value = "all";
+    ratingFilter.value = "all";
+    collectionFilter.value = "all";
 
     renderMovies();
 });
@@ -45,6 +50,14 @@ watchedFilter.addEventListener("change", function(){
 searchInput.addEventListener("input",function(){
     renderMovies();
 })
+
+ratingFilter.addEventListener("change", function () {
+    renderMovies();
+});
+
+collectionFilter.addEventListener("change", function () {
+    renderMovies();
+});
 
 
 const collectionForm = document.querySelector("#collectionForm");
@@ -160,6 +173,9 @@ function renderMovies(){
     const selectedGenre = genreFilter.value;
     const selectedStatus = watchedFilter.value;
 
+    const selectedRating = ratingFilter.value;
+    const selectedCollection = collectionFilter.value;
+
     const filteredMovies = movies.filter(function(movie){
 
         const matchesSearch = movie.title.toLowerCase().includes(text);
@@ -170,7 +186,29 @@ function renderMovies(){
         (selectedStatus === "watched" && movie.watched) ||
         (selectedStatus === "unwatched" && !movie.watched);
 
-        return matchesSearch && matchesGenre && matchesStatus;
+        let matchesRating = true;
+
+        if (selectedRating === "none") {
+            matchesRating = !movie.rating;
+        } else if (selectedRating !== "all") {
+            matchesRating = movie.rating >= Number(selectedRating);
+        }
+
+        let matchesCollection = true;
+
+        if (selectedCollection === "none") {
+            const inAny = collections.some(function (c) {
+                return c.movies.includes(movie.id);
+            });
+            matchesCollection = !inAny;
+        } else if (selectedCollection !== "all") {
+            const collection = collections.find(function (c) {
+                return String(c.id) === String(selectedCollection);
+            });
+            matchesCollection = collection ? collection.movies.includes(movie.id) : false;
+        }
+
+        return matchesSearch && matchesGenre && matchesStatus && matchesRating && matchesCollection;
     });
 
     filteredMovies.forEach(function(movie) {
@@ -438,7 +476,7 @@ function renderCollections() {
             const removeBtn = document.createElement("button");
             removeBtn.type = "button";
             removeBtn.textContent = "X";
-            deletebtn.classList.add("delete-btn");
+            removeBtn.classList.add("delete-btn");
 
             removeBtn.addEventListener("click", function () {
                 collection.movies = collection.movies.filter(function (id) {
@@ -455,7 +493,30 @@ function renderCollections() {
         card.append(name, count, deleteBtn, select, addBtn, moviesList);
         collectionList.append(card);
     });
+    updateCollectionFilter();
+}
+
+function updateCollectionFilter() {
+    const current = collectionFilter.value;
+
+    collectionFilter.innerHTML = `
+        <option value="all">Все фильмы</option>
+        <option value="none">Без подборки</option>
+    `;
+
+    collections.forEach(function (collection) {
+        const option = document.createElement("option");
+        option.value = collection.id;
+        option.textContent = collection.name;
+        collectionFilter.append(option);
+    });
+
+    const stillExists = Array.from(collectionFilter.options).some(function (o) {
+        return o.value === current;
+    });
+    collectionFilter.value = stillExists ? current : "all";
 }
 
 renderCollections();
 renderMovies();
+updateCollectionFilter();
