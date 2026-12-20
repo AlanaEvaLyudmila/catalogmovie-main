@@ -22,6 +22,10 @@ const collectionNameInput = document.querySelector('#collectionName');
 const collectionList = document.querySelector('#collectionList');
 const collectionsEmpty = document.querySelector('#collectionsEmpty');
 
+const statsBody = document.querySelector('#statsBody');
+
+const genres = ["Фэнтези", "Драма", "Триллер", "Комедия"];
+
 
 // sessionStorage.setItem("nameuser", "Анна Иванова");
 
@@ -419,6 +423,42 @@ function renderCollections(){
     });
 }
 
+function renderStats(list){
+    statsBody.innerHTML = "";
+
+    genres.forEach(function(genre){
+        const genreMovies = list.filter(m => m.genre === genre);
+        const ratedMovies = genreMovies.filter(m => m.rating > 0);
+
+        let sum = 0;
+        ratedMovies.forEach(function(m){
+            sum += m.rating;
+        });
+
+        let average = "—";
+        if (ratedMovies.length > 0){
+            average = (sum / ratedMovies.length).toFixed(1);
+        }
+
+        let reviewsCount = 0;
+        genreMovies.forEach(function(m){
+            reviewsCount += m.reviews.length;
+        });
+
+        const row = document.createElement("tr");
+
+        const values = [genre, genreMovies.length, ratedMovies.length, average, reviewsCount];
+
+        values.forEach(function(value){
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+        });
+
+        statsBody.append(row);
+    });
+}
+
 
 function renderMovies(){
     movieList.innerHTML = "";
@@ -517,6 +557,8 @@ function renderMovies(){
     })
 
     emptyMessage.hidden = movies.length > 0;
+
+    renderStats(filteredMovies);
 }
 
 renderCollections();
