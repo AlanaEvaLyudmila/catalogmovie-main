@@ -44,3 +44,24 @@ button{
 .star.active {
     color: gold;
 }
+
+.reviews {
+    margin-top: 10px;
+    border-top: 1px solid #ddd;
+    padding-top: 8px;
+}
+
+.reviews-body {
+    margin-top: 8px;
+}
+
+.reviews-body.collapsed {
+    display: none;
+}
+
+.review {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed #eee;
+}
