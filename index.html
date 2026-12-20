@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <script src="script.js" defer></script>
 
 </head>
+
 <body>
     <main>
         <h1>MovieHub</h1>
@@ -53,10 +55,26 @@
             <option value="unwatched">Не просмотренные</option>
         </select>
 
+        <select id="ratingFilter">
+            <option value="all">Любая оценка</option>
+            <option value="without">Без оценки</option>
+            <option value="3more">От 3 звёзд</option>
+            <option value="4more">От 4 звёзд</option>
+            <option value="5">5 звёзд</option>
+        </select>
+
+
+        <select id="collectionFilter">
+            <option value="all">Все подборки</option>
+            <option value="none">Без подборки</option>
+        </select>
+
+
         <button id="resetFilter" type="button">Сбросить фильтры</button>
 
         <div id="movieList"></div>
         <p id="emptyMessage">Фильмов пока нет. Добавьте первый!</p>
     </main>
 </body>
+
 </html>
