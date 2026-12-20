@@ -42,3 +42,18 @@ button{
 .star.active{
     color: gold;
 }
+
+.reviews{
+    margin-top: 10px;
+}
+
+.review{
+    border-top: 1px solid lightgray;
+    padding: 5px 0;
+}
+
+.review button{
+    padding: 4px 8px;
+    margin-left: 10px;
+    background-color: lightcoral;
+}
