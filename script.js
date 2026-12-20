@@ -39,6 +39,82 @@ const collectionsList = document.createElement("div");
 
 mainBlock.append(collectionsTitle, collectionForm, collectionsList);
 
+const statsTitle = document.createElement("h2");
+statsTitle.textContent = "Статистика по жанрам";
+
+const statsTable = document.createElement("table");
+statsTable.border = "1";
+statsTable.style.borderCollapse = "collapse";
+statsTable.style.width = "100%";
+
+mainBlock.append(statsTitle, statsTable);
+
+function renderStats(list){
+    statsTable.innerHTML = "";
+
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+
+    const headers = ["Жанр", "Количество фильмов", "Оценённых фильмов", "Средняя оценка", "Всего отзывов"];
+
+    headers.forEach(function(text){
+        const th = document.createElement("th");
+        th.textContent = text;
+        th.style.padding = "8px";
+        headRow.append(th);
+    });
+
+    thead.append(headRow);
+    statsTable.append(thead);
+
+    const tbody = document.createElement("tbody");
+    const genres = ["Фэнтези", "Драма", "Триллер", "Комедия"];
+
+    genres.forEach(function(genre){
+        const genreMovies = list.filter(function(m){
+            return m.genre === genre;
+        });
+
+        const totalMovies = genreMovies.length;
+
+        const ratedMovies = genreMovies.filter(function(m){
+            return (m.rating || 0) > 0;
+        });
+
+        const ratedCount = ratedMovies.length;
+
+        let sumRating = 0;
+        ratedMovies.forEach(function(m){
+            sumRating += m.rating;
+        });
+
+        const avgRating = ratedCount > 0 ? (sumRating / ratedCount).toFixed(1) : "0";
+
+        let totalReviews = 0;
+        genreMovies.forEach(function(m){
+            if (Array.isArray(m.reviews)) {
+                totalReviews += m.reviews.length;
+            }
+        });
+
+        const row = document.createElement("tr");
+
+        const values = [genre, totalMovies, ratedCount, avgRating, totalReviews];
+
+        values.forEach(function(val){
+            const td = document.createElement("td");
+            td.textContent = val;
+            td.style.padding = "8px";
+            td.style.textAlign = "center";
+            row.append(td);
+        });
+
+        tbody.append(row);
+    });
+
+    statsTable.append(tbody);
+}
+
 function saveCollections(){
     localStorage.setItem("collections", JSON.stringify(collections));
 }
@@ -527,6 +603,9 @@ function renderMovies(){
 
         emptyMessage.hidden = movies.length > 0;
     })
+    
+    renderStats(filteredMovies);
+
 }
 
 renderCollections();
