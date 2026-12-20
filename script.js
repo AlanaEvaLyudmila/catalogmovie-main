@@ -65,7 +65,8 @@ form.addEventListener("submit", function(event) {
             year: year,
             genre: genre,
             watched: false,
-            rating: 0
+            rating: 0,
+            reviews: []
         };
         movies.push(movie);
     }
@@ -115,6 +116,10 @@ function renderMovies() {
     });
 
     filteredMovies.forEach(function(movie) {
+        if (!Array.isArray(movie.reviews)) {
+            movie.reviews = [];
+        }
+
         const card = document.createElement("div");
         card.classList.add("movie-card");
 
@@ -124,6 +129,7 @@ function renderMovies() {
         const info = document.createElement("p");
         info.textContent = `${movie.year} - ${movie.genre}`;
 
+        // Блок оценки (5 звёзд)
         const ratingContainer = document.createElement("div");
         ratingContainer.classList.add("rating");
         const currentRating = movie.rating || 0;
@@ -174,7 +180,84 @@ function renderMovies() {
             titleInput.focus();
         });
 
-        card.append(title, info, ratingContainer, deletebtn, watched, editBtn);
+        const reviewsSection = document.createElement("div");
+        reviewsSection.classList.add("reviews-section");
+
+        const reviewsHeader = document.createElement("div");
+        reviewsHeader.classList.add("reviews-header");
+
+        const reviewsCount = document.createElement("strong");
+        reviewsCount.textContent = `Отзывы (${movie.reviews.length})`;
+
+        const toggleReviewsBtn = document.createElement("button");
+        toggleReviewsBtn.type = "button";
+        toggleReviewsBtn.textContent = movie.reviewsCollapsed ? "Развернуть" : "Свернуть";
+
+        reviewsHeader.append(reviewsCount, toggleReviewsBtn);
+
+        const reviewForm = document.createElement("form");
+        reviewForm.classList.add("review-form");
+
+        const reviewInput = document.createElement("input");
+        reviewInput.type = "text";
+        reviewInput.placeholder = "Напишите отзыв...";
+
+        const addReviewBtn = document.createElement("button");
+        addReviewBtn.type = "submit";
+        addReviewBtn.textContent = "Отправить";
+
+        reviewForm.append(reviewInput, addReviewBtn);
+
+        const reviewList = document.createElement("ul");
+        reviewList.classList.add("review-list");
+        reviewList.hidden = Boolean(movie.reviewsCollapsed);
+
+        toggleReviewsBtn.addEventListener("click", function() {
+            movie.reviewsCollapsed = !movie.reviewsCollapsed;
+            saveMovies();
+            renderMovies();
+        });
+
+        reviewForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const text = reviewInput.value.trim();
+            if (!text) return;
+
+            movie.reviews.unshift({
+                id: crypto.randomUUID(),
+                text: text
+            });
+            movie.reviewsCollapsed = false;
+
+            saveMovies();
+            renderMovies();
+        });
+
+        movie.reviews.forEach(function(review) {
+            const item = document.createElement("li");
+            item.classList.add("review-item");
+
+            const reviewText = document.createElement("span");
+            reviewText.textContent = review.text;
+
+            const deleteReviewBtn = document.createElement("button");
+            deleteReviewBtn.type = "button";
+            deleteReviewBtn.textContent = "Удалить";
+            deleteReviewBtn.classList.add("review-delete");
+
+            deleteReviewBtn.addEventListener("click", function() {
+                movie.reviews = movie.reviews.filter(r => r.id !== review.id);
+                saveMovies();
+                renderMovies();
+            });
+
+            item.append(reviewText, deleteReviewBtn);
+            reviewList.append(item);
+        });
+
+        reviewsSection.append(reviewsHeader, reviewForm, reviewList);
+
+        card.append(title, info, ratingContainer, deletebtn, watched, editBtn, reviewsSection);
         movieList.append(card);
     });
 
