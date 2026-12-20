@@ -16,6 +16,8 @@ const watchedFilter = document.querySelector('#watchedFilter');
 const ratingFilter = document.querySelector('#ratingFilter');
 const collectionFilter = document.querySelector('#collectionFilter');
 
+const genreStatsBody = document.querySelector("#genreStatsBody");
+
 const resetButton = document.querySelector('#resetFilter');
 
 
@@ -373,6 +375,7 @@ function renderMovies(){
         emptyMessage.hidden = movies.length > 0;
     })
     renderCollections();
+    renderGenreStats(filteredMovies);
 }
 
 
@@ -515,6 +518,55 @@ function updateCollectionFilter() {
         return o.value === current;
     });
     collectionFilter.value = stillExists ? current : "all";
+}
+
+function renderGenreStats(list) {
+    genreStatsBody.innerHTML = "";
+
+    const genres = ["Фэнтези", "Драма", "Триллер", "Комедия"];
+
+    genres.forEach(function (genre) {
+        const genreMovies = list.filter(function (movie) {
+            return movie.genre === genre;
+        });
+
+        const total = genreMovies.length;
+
+        const rated = genreMovies.filter(function (movie) {
+            return movie.rating;
+        });
+
+        const ratedCount = rated.length;
+
+        let average = "—";
+
+        if (ratedCount > 0) {
+            let sum = 0;
+            rated.forEach(function (movie) {
+                sum = sum + movie.rating;
+            });
+            average = (sum / ratedCount).toFixed(1);
+        }
+
+        let reviewsCount = 0;
+        genreMovies.forEach(function (movie) {
+            if (Array.isArray(movie.reviews)) {
+                reviewsCount = reviewsCount + movie.reviews.length;
+            }
+        });
+
+        const row = document.createElement("tr");
+
+        const values = [genre, total, ratedCount, average, reviewsCount];
+
+        values.forEach(function (value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+        });
+
+        genreStatsBody.append(row);
+    });
 }
 
 renderCollections();
