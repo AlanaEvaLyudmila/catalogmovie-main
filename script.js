@@ -70,7 +70,8 @@ form.addEventListener("submit", function(event){
         title: title,
         year: year,
         genre: genre,
-        watched: false
+        watched: false,
+        rating: 0
         };
         movies.push(movie);
     };
@@ -116,8 +117,6 @@ let movies = loadMovies();
 function renderMovies(){
     movieList.innerHTML = "";
 
-    const editBtn = document.createElement("button");
-
     
     const text = searchInput.value.toLowerCase();
 
@@ -148,9 +147,35 @@ function renderMovies(){
         const info = document.createElement("p");
         info.textContent = `${movie.year} - ${movie.genre}`;
 
+        const ratingBox = document.createElement("div");
+        const currentRating = movie.rating || 0;
+
+        for (let i = 1; i <= 5; i++) {
+            const star = document.createElement("span");
+            star.textContent = i <= currentRating ? "★" : "☆";
+            star.style.cursor = "pointer";
+            star.style.fontSize = "22px";
+            star.style.color = i <= currentRating ? "orange" : "gray";
+
+            star.addEventListener("click", function(){
+                if (movie.rating === i) {
+                    movie.rating = 0;
+                }
+                else {
+                    movie.rating = i;
+                }
+                saveMovies();
+                renderMovies();
+            });
+
+            ratingBox.append(star);
+        }
+
         const deletebtn = document.createElement("button");
 
         const watched = document.createElement("button");
+
+        const editBtn = document.createElement("button");
 
         editBtn.textContent = "Редактировать";
 
@@ -175,7 +200,7 @@ function renderMovies(){
 
         deletebtn.textContent = "X";
 
-        card.append(title, info, deletebtn, watched, editBtn);
+        card.append(title, info, ratingBox, deletebtn, watched, editBtn);
 
         deletebtn.addEventListener("click",() => {
             // movies.splice(index, 1);
