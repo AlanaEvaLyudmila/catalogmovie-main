@@ -15,6 +15,8 @@ const watchedFilter = document.querySelector('#watchedFilter');
 
 const resetButton = document.querySelector('#resetFilter');
 
+const ratingFilter = document.querySelector('#ratingFilter');
+const collectionFilter = document.querySelector('#collectionFilter');
 
 // sessionStorage.setItem("nameuser", "Анна Иванова");
 
@@ -30,9 +32,12 @@ resetButton.addEventListener("click", function(){
     searchInput.value = "";
     genreFilter.value = "all";
     watchedFilter.value = "all";
+    ratingFilter.value = "all";
+    collectionFilter.value = "all";
 
     renderMovies();
 });
+
 
 genreFilter.addEventListener("change", function(){
     renderMovies();
@@ -41,6 +46,15 @@ genreFilter.addEventListener("change", function(){
 watchedFilter.addEventListener("change", function(){
     renderMovies();
 })
+
+ratingFilter.addEventListener("change", function(){
+    renderMovies();
+})
+
+collectionFilter.addEventListener("change", function(){
+    renderMovies();
+})
+
 
 searchInput.addEventListener("input",function(){
     renderMovies();
@@ -124,7 +138,11 @@ function renderMovies(){
     const selectedGenre = genreFilter.value;
     const selectedStatus = watchedFilter.value;
 
-    const filteredMovies = movies.filter(function(movie){
+    const selectedRating = ratingFilter.value;
+    const selectedCollection = collectionFilter.value;
+
+
+        const filteredMovies = movies.filter(function(movie){
 
         const matchesSearch = movie.title.toLowerCase().includes(text);
 
@@ -134,7 +152,21 @@ function renderMovies(){
         (selectedStatus === "watched" && movie.watched) ||
         (selectedStatus === "unwatched" && !movie.watched);
 
-        return matchesSearch && matchesGenre && matchesStatus;
+        const rating = parseInt(localStorage.getItem("rating-" + movie.id), 10) || 0;
+
+        let matchesRating = true;
+        if (selectedRating === "none") matchesRating = rating === 0;
+        else if (selectedRating === "3") matchesRating = rating >= 3;
+        else if (selectedRating === "4") matchesRating = rating >= 4;
+        else if (selectedRating === "5") matchesRating = rating === 5;
+
+        const inAnyCollection = collections.some(c => c.movieIds.includes(movie.id));
+
+        let matchesCollection = true;
+        if (selectedCollection === "none") matchesCollection = !inAnyCollection;
+        else if (selectedCollection === "any") matchesCollection = inAnyCollection;
+
+        return matchesSearch && matchesGenre && matchesStatus && matchesRating && matchesCollection;
     });
 
     filteredMovies.forEach(function(movie) {

@@ -45,6 +45,21 @@
             <option value="unwatched">Не просмотренные</option>
         </select>
 
+        <select id="ratingFilter">
+            <option value="all">Все фильмы</option>
+            <option value="none">Без оценки</option>
+            <option value="3">От 3 звёзд</option>
+            <option value="4">От 4 звёзд</option>
+            <option value="5">5 звёзд</option>
+        </select>
+
+        <select id="collectionFilter">
+            <option value="all">Все фильмы</option>
+            <option value="none">Без подборки</option>
+            <option value="any">Пользовательские подборки</option>
+        </select>
+
+
         <button id="resetFilter" type="button">Сбросить фильтры</button>
 
         <div id="movieList"></div>
