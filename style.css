@@ -30,3 +30,52 @@ button{
 [hidden] {
     display: none;
 }
+
+.star{
+    background: none;
+    color: gray;
+    font-size: 24px;
+    padding: 0;
+    margin: 2px;
+}
+
+.star.active{
+    color: gold;
+}
+
+.reviews{
+    margin-top: 10px;
+}
+
+.review{
+    border-top: 1px solid lightgray;
+    padding: 5px 0;
+}
+
+.review button{
+    padding: 4px 8px;
+    margin-left: 10px;
+    background-color: lightcoral;
+}
+
+.collection{
+    border: 1px solid gray;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 10px;
+}
+
+.collection button{
+    padding: 4px 8px;
+}
+
+table{
+    border-collapse: collapse;
+    margin: 10px;
+}
+
+th, td{
+    border: 1px solid black;
+    padding: 6px 12px;
+    text-align: center;
+}

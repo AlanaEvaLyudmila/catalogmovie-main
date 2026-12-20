@@ -27,6 +27,16 @@
             <button type="submit">Добавить фильм</button>
         </form>
 
+        <h2>Мои подборки</h2>
+
+        <form id="collectionForm">
+            <input id="collectionName" type="text" placeholder="Название подборки">
+            <button type="submit">Создать подборку</button>
+        </form>
+
+        <p id="collectionsEmpty">Подборок пока нет.</p>
+        <div id="collectionList"></div>
+
         <h2>Каталог фильмов</h2>
 
         <input id="movieSearch" type="search" placeholder="Поиск фильма...">
@@ -45,10 +55,41 @@
             <option value="unwatched">Не просмотренные</option>
         </select>
 
+        <label for="ratingFilter">Оценка:</label>
+        <select id="ratingFilter">
+            <option value="all">Все фильмы</option>
+            <option value="none">Без оценки</option>
+            <option value="from3">От 3 звёзд</option>
+            <option value="from4">От 4 звёзд</option>
+            <option value="5">5 звёзд</option>
+        </select>
+
+        <label for="collectionFilter">Подборки:</label>
+        <select id="collectionFilter">
+            <option value="all">Все фильмы</option>
+            <option value="none">Без подборки</option>
+            <option value="custom">Пользовательские подборки</option>
+        </select>
+
         <button id="resetFilter" type="button">Сбросить фильтры</button>
 
         <div id="movieList"></div>
         <p id="emptyMessage">Фильмов пока нет. Добавьте первый!</p>
+
+        <h2>Статистика по жанрам</h2>
+
+        <table id="statsTable">
+            <thead>
+                <tr>
+                    <th>Жанр</th>
+                    <th>Фильмов</th>
+                    <th>Оценённых</th>
+                    <th>Средняя оценка</th>
+                    <th>Отзывов</th>
+                </tr>
+            </thead>
+            <tbody id="statsBody"></tbody>
+        </table>
     </main>
 </body>
 </html>
