@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,8 +16,8 @@
         <h2>Добавление фильма</h2>
 
         <form id="movieForm">
-            <input id="title" type="text" placeholder="Название фильма">
-            <input id="year" type="number" min="1800" max="2100">
+            <input id="title" type="text" placeholder="Название фильма" required>
+            <input id="year" type="number" min="1800" max="2100" placeholder="Год" required>
             <select id="genre">
                 <option value="Фэнтези">Фэнтези</option>
                 <option value="Драма">Драма</option>
@@ -26,6 +26,14 @@
             </select>
             <button type="submit">Добавить фильм</button>
         </form>
+
+        <h2>Мои подборки</h2>
+        <form id="collectionForm">
+            <input id="collectionName" type="text" placeholder="Название подборки" required>
+            <button type="submit">Создать подборку</button>
+        </form>
+        <p id="collectionMessage" role="status"></p>
+        <div id="collectionList"></div>
 
         <h2>Каталог фильмов</h2>
 
@@ -45,10 +53,39 @@
             <option value="unwatched">Не просмотренные</option>
         </select>
 
+        <select id="ratingFilter" aria-label="Фильтр по оценке">
+            <option value="all">Все оценки</option>
+            <option value="none">Без оценки</option>
+            <option value="3">От 3 звёзд</option>
+            <option value="4">От 4 звёзд</option>
+            <option value="5">5 звёзд</option>
+        </select>
+
+        <select id="collectionFilter" aria-label="Фильтр по подборке">
+            <option value="all">Все подборки</option>
+            <option value="none">Без подборки</option>
+        </select>
+
         <button id="resetFilter" type="button">Сбросить фильтры</button>
 
         <div id="movieList"></div>
         <p id="emptyMessage">Фильмов пока нет. Добавьте первый!</p>
+        <h2>Статистика по жанрам</h2>
+        <p>Статистика учитывает фильмы, найденные с текущими фильтрами.</p>
+        <div class="table-wrapper">
+            <table id="genreStats">
+                <thead>
+                    <tr>
+                        <th scope="col">Жанр</th>
+                        <th scope="col">Количество фильмов</th>
+                        <th scope="col">Оценено</th>
+                        <th scope="col">Средняя оценка</th>
+                        <th scope="col">Количество отзывов</th>
+                    </tr>
+                </thead>
+                <tbody id="statsBody"></tbody>
+            </table>
+        </div>
     </main>
 </body>
 </html>
