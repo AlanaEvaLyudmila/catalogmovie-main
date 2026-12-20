@@ -190,11 +190,6 @@ function renderMovies(){
     })
 }
 
-
-
-
-// ===== Рейтинг: 5 звёзд для каждого фильма =====
-
 const RATING_PREFIX = "rating-";
 
 function plural(n) {
