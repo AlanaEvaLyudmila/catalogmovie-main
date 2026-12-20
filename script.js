@@ -20,6 +20,9 @@ const collectionNameInput = document.querySelector("#collectionName");
 const collectionsList = document.querySelector("#collectionsList");
 const emptyCollectionsMessage = document.querySelector("#emptyCollectionsMessage");
 
+const statsBody = document.querySelector('#statsBody');
+
+
 
 let editingMovie = null;
 
@@ -111,6 +114,39 @@ collectionForm.addEventListener("submit", function (event) {
     renderAll();
     collectionForm.reset();
 });
+
+
+function renderStats(moviesToAnalyze) {
+    statsBody.innerHTML = "";
+
+    const genres = ["Фэнтези", "Драма", "Триллер", "Комедия"];
+
+    genres.forEach(function (genre) {
+        const genreMovies = moviesToAnalyze.filter(m => m.genre === genre);
+        const ratedMovies = genreMovies.filter(m => (m.rating || 0) > 0);
+
+        const totalRating = ratedMovies.reduce((sum, m) => sum + m.rating, 0);
+        const averageRating = ratedMovies.length > 0
+            ? (totalRating / ratedMovies.length).toFixed(1)
+            : "—";
+
+        const totalReviews = genreMovies.reduce(
+            (sum, m) => sum + (Array.isArray(m.reviews) ? m.reviews.length : 0),
+            0
+        );
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${genre}</td>
+            <td>${genreMovies.length}</td>
+            <td>${ratedMovies.length}</td>
+            <td>${averageRating}</td>
+            <td>${totalReviews}</td>
+        `;
+
+        statsBody.append(row);
+    });
+}
 
 
 function updateCollectionFilterOptions() {
@@ -501,6 +537,7 @@ function renderMovies() {
     });
 
     emptyMessage.hidden = movies.length > 0;
+    renderStats(filteredMovies);
 }
 
 function renderAll() {
