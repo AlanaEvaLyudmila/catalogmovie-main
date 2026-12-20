@@ -5,26 +5,22 @@ const yearInput = document.querySelector('#year');
 const genreInput = document.querySelector('#genre');
 
 const movieList = document.querySelector("#movieList");
-
 const emptyMessage = document.querySelector("#emptyMessage");
 
 const searchInput = document.querySelector('#movieSearch');
-
 const genreFilter = document.querySelector('#genreFilter');
 const watchedFilter = document.querySelector('#watchedFilter');
-
 const resetButton = document.querySelector('#resetFilter');
 
+const collectionForm = document.querySelector("#collectionForm");
+const collectionNameInput = document.querySelector("#collectionName");
+const collectionsList = document.querySelector("#collectionsList");
+const emptyCollectionsMessage = document.querySelector("#emptyCollectionsMessage");
 
-// sessionStorage.setItem("nameuser", "Анна Иванова");
-
-// const name = sessionStorage.getItem("nameuser");
-
-// console.log(name);
 
 let editingMovie = null;
 
-resetButton.addEventListener("click", function() {
+resetButton.addEventListener("click", function () {
     searchInput.value = "";
     genreFilter.value = "all";
     watchedFilter.value = "all";
@@ -32,19 +28,19 @@ resetButton.addEventListener("click", function() {
     renderMovies();
 });
 
-genreFilter.addEventListener("change", function() {
+genreFilter.addEventListener("change", function () {
     renderMovies();
 });
 
-watchedFilter.addEventListener("change", function() {
+watchedFilter.addEventListener("change", function () {
     renderMovies();
 });
 
-searchInput.addEventListener("input", function() {
+searchInput.addEventListener("input", function () {
     renderMovies();
 });
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const title = titleInput.value;
@@ -76,6 +72,33 @@ form.addEventListener("submit", function(event) {
     form.reset();
 });
 
+collectionForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = collectionNameInput.value.trim();
+    if (!name) return;
+
+    const isDuplicate = collections.some(
+        c => c.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (isDuplicate) {
+        alert("Подборка с таким названием уже существует!");
+        return;
+    }
+
+    collections.push({
+        id: crypto.randomUUID(),
+        name: name,
+        movieIds: []
+    });
+
+    saveCollections();
+    renderAll();
+    collectionForm.reset();
+});
+
+
 function saveMovies() {
     localStorage.setItem("movies", JSON.stringify(movies));
 }
@@ -98,6 +121,95 @@ function loadMovies() {
 
 let movies = loadMovies();
 
+function saveCollections() {
+    localStorage.setItem("collections", JSON.stringify(collections));
+}
+
+function loadCollections() {
+    const saved = localStorage.getItem("collections");
+    if (saved === null) return [];
+
+    try {
+        const data = JSON.parse(saved);
+        return Array.isArray(data) ? data : [];
+    } catch (error) {
+        console.error("Ошибка", error);
+        return [];
+    }
+}
+
+let collections = loadCollections();
+
+function renderCollections() {
+    collectionsList.innerHTML = "";
+    collectionsList.classList.add("collections-grid");
+
+    collections.forEach(function (collection) {
+        if (!Array.isArray(collection.movieIds)) {
+            collection.movieIds = [];
+        }
+
+        const collectionMovies = collection.movieIds
+            .map(id => movies.find(m => m.id === id))
+            .filter(Boolean);
+
+        const card = document.createElement("div");
+        card.classList.add("collection-card");
+
+        const header = document.createElement("div");
+        header.classList.add("collection-header");
+
+        const title = document.createElement("strong");
+        title.textContent = `${collection.name} (${collectionMovies.length})`;
+
+        const deleteColBtn = document.createElement("button");
+        deleteColBtn.type = "button";
+        deleteColBtn.classList.add("review-delete");
+        deleteColBtn.textContent = "Удалить";
+
+        deleteColBtn.addEventListener("click", function () {
+            collections = collections.filter(c => c.id !== collection.id);
+            saveCollections();
+            renderAll();
+        });
+
+        header.append(title, deleteColBtn);
+        card.append(header);
+
+        const list = document.createElement("ul");
+        list.classList.add("collection-movies");
+
+        collectionMovies.forEach(function (movie) {
+            const item = document.createElement("li");
+            item.classList.add("collection-movie-item");
+
+            const movieTitle = document.createElement("span");
+            movieTitle.textContent = movie.title;
+
+            const removeMovieBtn = document.createElement("button");
+            removeMovieBtn.type = "button";
+            removeMovieBtn.classList.add("review-delete");
+            removeMovieBtn.textContent = "Убрать";
+
+            removeMovieBtn.addEventListener("click", function () {
+                collection.movieIds = collection.movieIds.filter(id => id !== movie.id);
+                saveCollections();
+                renderAll();
+            });
+
+            item.append(movieTitle, removeMovieBtn);
+            list.append(item);
+        });
+
+        card.append(list);
+        collectionsList.append(card);
+    });
+
+    emptyCollectionsMessage.hidden = collections.length > 0;
+}
+
+
+
 function renderMovies() {
     movieList.innerHTML = "";
 
@@ -105,7 +217,7 @@ function renderMovies() {
     const selectedGenre = genreFilter.value;
     const selectedStatus = watchedFilter.value;
 
-    const filteredMovies = movies.filter(function(movie) {
+    const filteredMovies = movies.filter(function (movie) {
         const matchesSearch = movie.title.toLowerCase().includes(text);
         const matchesGenre = selectedGenre === "all" || movie.genre === selectedGenre;
         const matchesStatus = selectedStatus === "all" ||
@@ -115,7 +227,7 @@ function renderMovies() {
         return matchesSearch && matchesGenre && matchesStatus;
     });
 
-    filteredMovies.forEach(function(movie) {
+    filteredMovies.forEach(function (movie) {
         if (!Array.isArray(movie.reviews)) {
             movie.reviews = [];
         }
@@ -129,7 +241,6 @@ function renderMovies() {
         const info = document.createElement("p");
         info.textContent = `${movie.year} - ${movie.genre}`;
 
-        // Блок оценки (5 звёзд)
         const ratingContainer = document.createElement("div");
         ratingContainer.classList.add("rating");
         const currentRating = movie.rating || 0;
@@ -143,7 +254,7 @@ function renderMovies() {
                 star.classList.add("active");
             }
 
-            star.addEventListener("click", function() {
+            star.addEventListener("click", function () {
                 movie.rating = (movie.rating === i) ? 0 : i;
                 saveMovies();
                 renderMovies();
@@ -156,13 +267,18 @@ function renderMovies() {
         deletebtn.textContent = "X";
         deletebtn.addEventListener("click", () => {
             movies = movies.filter(m => m.id !== movie.id);
+            collections.forEach(c => {
+                c.movieIds = c.movieIds.filter(id => id !== movie.id);
+            });
             saveMovies();
-            renderMovies();
+            saveCollections();
+            renderAll();
         });
+
 
         const watched = document.createElement("button");
         watched.textContent = movie.watched ? "Не просмотрен" : "Просмотрен";
-        watched.addEventListener("click", function() {
+        watched.addEventListener("click", function () {
             movie.watched = !movie.watched;
             saveMovies();
             renderMovies();
@@ -170,7 +286,7 @@ function renderMovies() {
 
         const editBtn = document.createElement("button");
         editBtn.textContent = "Редактировать";
-        editBtn.addEventListener("click", function() {
+        editBtn.addEventListener("click", function () {
             editingMovie = movie;
             titleInput.value = movie.title;
             yearInput.value = movie.year;
@@ -212,13 +328,13 @@ function renderMovies() {
         reviewList.classList.add("review-list");
         reviewList.hidden = Boolean(movie.reviewsCollapsed);
 
-        toggleReviewsBtn.addEventListener("click", function() {
+        toggleReviewsBtn.addEventListener("click", function () {
             movie.reviewsCollapsed = !movie.reviewsCollapsed;
             saveMovies();
             renderMovies();
         });
 
-        reviewForm.addEventListener("submit", function(e) {
+        reviewForm.addEventListener("submit", function (e) {
             e.preventDefault();
             const text = reviewInput.value.trim();
             if (!text) return;
@@ -233,7 +349,7 @@ function renderMovies() {
             renderMovies();
         });
 
-        movie.reviews.forEach(function(review) {
+        movie.reviews.forEach(function (review) {
             const item = document.createElement("li");
             item.classList.add("review-item");
 
@@ -245,7 +361,7 @@ function renderMovies() {
             deleteReviewBtn.textContent = "Удалить";
             deleteReviewBtn.classList.add("review-delete");
 
-            deleteReviewBtn.addEventListener("click", function() {
+            deleteReviewBtn.addEventListener("click", function () {
                 movie.reviews = movie.reviews.filter(r => r.id !== review.id);
                 saveMovies();
                 renderMovies();
@@ -257,11 +373,85 @@ function renderMovies() {
 
         reviewsSection.append(reviewsHeader, reviewForm, reviewList);
 
-        card.append(title, info, ratingContainer, deletebtn, watched, editBtn, reviewsSection);
+        const movieCollectionsBox = document.createElement("div");
+        movieCollectionsBox.classList.add("movie-collections-box");
+
+        const availableCollections = collections.filter(
+            c => !c.movieIds.includes(movie.id)
+        );
+
+        if (collections.length > 0) {
+            const select = document.createElement("select");
+            if (availableCollections.length === 0) {
+                const opt = document.createElement("option");
+                opt.textContent = "Добавлен во все подборки";
+                select.append(opt);
+                select.disabled = true;
+            } else {
+                availableCollections.forEach(col => {
+                    const opt = document.createElement("option");
+                    opt.value = col.id;
+                    opt.textContent = col.name;
+                    select.append(opt);
+                });
+            }
+
+            const addToColBtn = document.createElement("button");
+            addToColBtn.type = "button";
+            addToColBtn.textContent = "В подборку";
+            addToColBtn.disabled = availableCollections.length === 0;
+
+            addToColBtn.addEventListener("click", function () {
+                const targetCol = collections.find(c => c.id === select.value);
+                if (targetCol && !targetCol.movieIds.includes(movie.id)) {
+                    targetCol.movieIds.push(movie.id);
+                    saveCollections();
+                    renderAll();
+                }
+            });
+
+            movieCollectionsBox.append(select, addToColBtn);
+        }
+
+        const movieCollections = collections.filter(c => c.movieIds.includes(movie.id));
+        if (movieCollections.length > 0) {
+            const tagsWrap = document.createElement("div");
+            tagsWrap.classList.add("collection-tags");
+
+            movieCollections.forEach(col => {
+                const tag = document.createElement("span");
+                tag.classList.add("collection-tag");
+                tag.textContent = col.name;
+
+                const removeTagBtn = document.createElement("button");
+                removeTagBtn.type = "button";
+                removeTagBtn.textContent = "×";
+                removeTagBtn.addEventListener("click", function () {
+                    col.movieIds = col.movieIds.filter(id => id !== movie.id);
+                    saveCollections();
+                    renderAll();
+                });
+
+                tag.append(removeTagBtn);
+                tagsWrap.append(tag);
+            });
+
+            movieCollectionsBox.append(tagsWrap);
+        }
+
+
+        card.append(title, info, ratingContainer, deletebtn, watched, editBtn, movieCollectionsBox, reviewsSection);
+
         movieList.append(card);
     });
 
     emptyMessage.hidden = movies.length > 0;
 }
 
-renderMovies();
+function renderAll() {
+    renderCollections();
+    renderMovies();
+}
+
+renderAll();
+

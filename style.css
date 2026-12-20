@@ -102,3 +102,72 @@ button{
     margin: 0;
     font-size: 12px;
 }
+
+.collections-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 20px;
+}
+
+.collection-card {
+    border: 1px solid #888;
+    border-radius: 6px;
+    padding: 10px;
+    min-width: 240px;
+    background-color: #fafafa;
+}
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.collection-movies {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.collection-movie-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-top: 1px solid #eee;
+}
+
+.movie-collections-box {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #ccc;
+}
+
+.collection-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.collection-tag {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.collection-tag button {
+    background: none;
+    color: #0d47a1;
+    padding: 0 2px;
+    margin: 0;
+    font-weight: bold;
+}
