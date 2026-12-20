@@ -52,3 +52,5 @@ button{
   color: #777;
   margin-left: 8px;
 }
+.hidden { display: none; }
+

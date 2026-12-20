@@ -177,9 +177,9 @@ function renderMovies(){
 
         card.append(title, info, deletebtn, watched, editBtn);
         card.append(createRating(movie));
+        addReviews(card);
 
         deletebtn.addEventListener("click",() => {
-            // movies.splice(index, 1);
             movies = movies.filter(m => m.id !== movie.id);
             renderMovies();
             saveMovies();
@@ -246,6 +246,52 @@ function createRating(movie) {
   paint();
   return box;
 }
+
+
+function addReviews(card) {
+  card.insertAdjacentHTML('beforeend', `
+    <button class="reviews-toggle" type="button">Свернуть</button>
+    <h4>Отзывы (<span class="reviews-count">0</span>)</h4>
+    <ul class="reviews-list"></ul>
+    <input type="text" class="reviews-input" placeholder="Ваш отзыв">
+    <button class="reviews-add" type="button">Отправить</button>
+  `);
+
+  const list = card.querySelector('.reviews-list');
+  const count = card.querySelector('.reviews-count');
+  const input = card.querySelector('.reviews-input');
+  const toggle = card.querySelector('.reviews-toggle');
+
+  function updateCount() {
+    count.textContent = list.children.length;
+  }
+
+  card.querySelector('.reviews-add').addEventListener('click', function () {
+    const text = input.value.trim();
+    if (text === '') return; 
+
+    const li = document.createElement('li');
+    li.textContent = text;
+
+    const del = document.createElement('button');
+    del.textContent = '✕';
+    del.addEventListener('click', function () {
+      li.remove();
+      updateCount();
+    });
+    li.appendChild(del);
+
+    list.prepend(li); 
+    input.value = '';
+    updateCount();
+  });
+
+  toggle.addEventListener('click', function () {
+    list.classList.toggle('hidden');
+    toggle.textContent = list.classList.contains('hidden') ? 'Развернуть' : 'Свернуть';
+  });
+}
+
 
 
 renderMovies();
