@@ -23,7 +23,7 @@ const resetButton = document.querySelector('#resetFilter');
 // console.log(name);
 
 let editingMovie = null;
-
+let collections = loadCollections();
 
 
 resetButton.addEventListener("click", function(){
@@ -46,6 +46,40 @@ searchInput.addEventListener("input",function(){
     renderMovies();
 })
 
+
+const collectionForm = document.querySelector("#collectionForm");
+const collectionNameInput = document.querySelector("#collectionName");
+const collectionList = document.querySelector("#collectionList");
+const collectionMessage = document.querySelector("#collectionMessage");
+
+collectionForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = collectionNameInput.value.trim();
+
+    if (name === "") {
+        return;
+    }
+
+    const exists = collections.some(function (c) {
+        return c.name.toLowerCase() === name.toLowerCase();
+    });
+
+    if (exists) {
+        alert("Подборка с таким названием уже есть");
+        return;
+    }
+
+    collections.push({
+        id: Date.now(),
+        name: name,
+        movies: []
+    });
+
+    saveCollections();
+    renderCollections();
+    collectionForm.reset();
+});
 
 
 form.addEventListener("submit", function(event){
@@ -300,6 +334,128 @@ function renderMovies(){
 
         emptyMessage.hidden = movies.length > 0;
     })
+    renderCollections();
 }
 
+
+
+function saveCollections() {
+    localStorage.setItem("collections", JSON.stringify(collections));
+}
+
+function loadCollections() {
+    const saved = localStorage.getItem("collections");
+
+    if (saved === null) {
+        return [];
+    }
+
+    try {
+        const data = JSON.parse(saved);
+        return Array.isArray(data) ? data : [];
+    }
+    catch (error) {
+        console.error("Ошибка", error);
+        return [];
+    }
+}
+
+
+
+
+function renderCollections() {
+    collectionList.innerHTML = "";
+
+    collectionMessage.hidden = collections.length > 0;
+
+    collections.forEach(function (collection) {
+        const card = document.createElement("div");
+        card.classList.add("collection-card");
+
+        const name = document.createElement("h3");
+        name.textContent = collection.name;
+
+        const count = document.createElement("p");
+        count.textContent = `Фильмов: ${collection.movies.length}`;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.textContent = "Удалить подборку";
+
+        deleteBtn.addEventListener("click", function () {
+            collections = collections.filter(function (c) {
+                return c.id !== collection.id;
+            });
+            saveCollections();
+            renderCollections();
+        });
+
+        const select = document.createElement("select");
+
+        movies.forEach(function (movie) {
+            const option = document.createElement("option");
+            option.value = movie.id;
+            option.textContent = movie.title;
+            select.append(option);
+        });
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.textContent = "Добавить фильм";
+
+        addBtn.addEventListener("click", function () {
+            const movieId = select.value;
+
+            const already = collection.movies.includes(movieId);
+
+            if (already) {
+                alert("Этот фильм уже есть в подборке");
+                return;
+            }
+
+            collection.movies.push(movieId);
+            saveCollections();
+            renderCollections();
+        });
+
+        const moviesList = document.createElement("div");
+
+        collection.movies.forEach(function (movieId) {
+            const movie = movies.find(function (m) {
+                return m.id === movieId;
+            });
+
+            if (!movie) {
+                return;
+            }
+
+            const item = document.createElement("div");
+            item.classList.add("collection-movie");
+
+            const title = document.createElement("span");
+            title.textContent = movie.title;
+
+            const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.textContent = "X";
+            deletebtn.classList.add("delete-btn");
+
+            removeBtn.addEventListener("click", function () {
+                collection.movies = collection.movies.filter(function (id) {
+                    return id !== movieId;
+                });
+                saveCollections();
+                renderCollections();
+            });
+
+            item.append(title, removeBtn);
+            moviesList.append(item);
+        });
+
+        card.append(name, count, deleteBtn, select, addBtn, moviesList);
+        collectionList.append(card);
+    });
+}
+
+renderCollections();
 renderMovies();

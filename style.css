@@ -111,3 +111,20 @@ button{
 [hidden] {
     display: none;
 }
+
+.collection-card {
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 6px;
+    margin: 10px;
+}
+
+.collection-movie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    margin: 4px 0;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
