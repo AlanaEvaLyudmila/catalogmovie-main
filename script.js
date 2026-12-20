@@ -12,7 +12,7 @@ const searchInput = document.querySelector('#movieSearch');
 
 const genreFilter = document.querySelector('#genreFilter');
 const watchedFilter = document.querySelector('#watchedFilter');
-
+const ratingFilter = document.querySelector('#ratingFilter');
 const resetButton = document.querySelector('#resetFilter');
 
 
@@ -202,11 +202,16 @@ resetButton.addEventListener("click", function(){
     searchInput.value = "";
     genreFilter.value = "all";
     watchedFilter.value = "all";
+    ratingFilter.value = "all";
 
     renderMovies();
 });
 
 genreFilter.addEventListener("change", function(){
+    renderMovies();
+})
+
+ratingFilter.addEventListener("change", function(){
     renderMovies();
 })
 
@@ -291,6 +296,7 @@ function renderMovies(){
     const text = searchInput.value.toLowerCase();
     const selectedGenre = genreFilter.value;
     const selectedStatus = watchedFilter.value;
+    const selectedRating = ratingFilter.value;
 
     const filteredMovies = movies.filter(function(movie){
         const matchesSearch = movie.title.toLowerCase().includes(text);
@@ -299,7 +305,19 @@ function renderMovies(){
             (selectedStatus === "watched" && movie.watched) ||
             (selectedStatus === "unwatched" && !movie.watched);
 
-        return matchesSearch && matchesGenre && matchesStatus;
+        const rating = getRating(movie.id);
+        let matchesRating = true;
+        if (selectedRating === "none") {
+            matchesRating = rating === 0;
+        } else if (selectedRating === "3+") {
+            matchesRating = rating >= 3;
+        } else if (selectedRating === "4+") {
+            matchesRating = rating >= 4;
+        } else if (selectedRating === "5") {
+            matchesRating = rating === 5;
+        }
+
+        return matchesSearch && matchesGenre && matchesStatus && matchesRating;
     });
 
     filteredMovies.forEach(function(movie) {
