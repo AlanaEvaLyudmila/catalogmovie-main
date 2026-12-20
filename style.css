@@ -30,3 +30,161 @@ button{
 [hidden] {
     display: none;
 }
+
+.rating {
+    margin: 8px 0;
+    font-size: 24px;
+    user-select: none;
+}
+
+.star {
+    cursor: pointer;
+    color: #ccc;
+    transition: color 0.15s;
+    margin-right: 4px;
+}
+
+.star.active {
+    color: #f5b301;
+}
+
+.star:hover {
+    color: #f5b301;
+}
+
+.reviews-section {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.reviews-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.review-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.review-form input {
+    flex: 1;
+    margin: 0;
+}
+
+.review-form button {
+    margin: 0;
+}
+
+.review-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f7f7f7;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.review-delete {
+    background-color: #e55353;
+    padding: 4px 8px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.collections-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 20px;
+}
+
+.collection-card {
+    border: 1px solid #888;
+    border-radius: 6px;
+    padding: 10px;
+    min-width: 240px;
+    background-color: #fafafa;
+}
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.collection-movies {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.collection-movie-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-top: 1px solid #eee;
+}
+
+.movie-collections-box {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #ccc;
+}
+
+.collection-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.collection-tag {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.collection-tag button {
+    background: none;
+    color: #0d47a1;
+    padding: 0 2px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0 25px;
+}
+
+.stats-table th,
+.stats-table td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.stats-table th {
+    background-color: #f2f2f2;
+}

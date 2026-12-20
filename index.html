@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <script src="script.js" defer></script>
 
 </head>
+
 <body>
     <main>
         <h1>MovieHub</h1>
@@ -27,7 +29,31 @@
             <button type="submit">Добавить фильм</button>
         </form>
 
+        <h2>Мои подборки</h2>
+        <form id="collectionForm">
+            <input id="collectionName" type="text" placeholder="Название подборки...">
+            <button type="submit">Создать подборку</button>
+        </form>
+        <div id="collectionsList"></div>
+        <p id="emptyCollectionsMessage">Подборок пока нет.</p>
+
+        <h2>Статистика по жанрам</h2>
+        <table class="stats-table">
+            <thead>
+                <tr>
+                    <th>Жанр</th>
+                    <th>Количество фильмов</th>
+                    <th>Оценённых фильмов</th>
+                    <th>Средняя оценка</th>
+                    <th>Всего отзывов</th>
+                </tr>
+            </thead>
+            <tbody id="statsBody"></tbody>
+        </table>
+
+
         <h2>Каталог фильмов</h2>
+
 
         <input id="movieSearch" type="search" placeholder="Поиск фильма...">
 
@@ -45,10 +71,26 @@
             <option value="unwatched">Не просмотренные</option>
         </select>
 
+        <select id="ratingFilter">
+            <option value="all">Любая оценка</option>
+            <option value="without">Без оценки</option>
+            <option value="3more">От 3 звёзд</option>
+            <option value="4more">От 4 звёзд</option>
+            <option value="5">5 звёзд</option>
+        </select>
+
+
+        <select id="collectionFilter">
+            <option value="all">Все подборки</option>
+            <option value="none">Без подборки</option>
+        </select>
+
+
         <button id="resetFilter" type="button">Сбросить фильтры</button>
 
         <div id="movieList"></div>
         <p id="emptyMessage">Фильмов пока нет. Добавьте первый!</p>
     </main>
 </body>
+
 </html>
