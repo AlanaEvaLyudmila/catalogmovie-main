@@ -30,3 +30,24 @@ button{
 [hidden] {
     display: none;
 }
+
+.rating {
+    display: inline-block;
+    margin: 5px;
+}
+
+.star{
+    font-size: 24px;
+    color: #dad7d7;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s;
+}
+
+.star:hover{
+    color: orange;
+}
+
+.star.active{
+    color: orange;
+}

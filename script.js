@@ -70,7 +70,8 @@ form.addEventListener("submit", function(event){
         title: title,
         year: year,
         genre: genre,
-        watched: false
+        watched: false,
+        rating: 0
         };
         movies.push(movie);
     };
@@ -152,6 +153,8 @@ function renderMovies(){
 
         const watched = document.createElement("button");
 
+        const rating = createRating(movie);
+
         editBtn.textContent = "Редактировать";
 
         editBtn.addEventListener("click", function(){
@@ -175,7 +178,7 @@ function renderMovies(){
 
         deletebtn.textContent = "X";
 
-        card.append(title, info, deletebtn, watched, editBtn);
+        card.append(title, info, deletebtn, watched, editBtn, rating);
 
         deletebtn.addEventListener("click",() => {
             // movies.splice(index, 1);
@@ -188,6 +191,37 @@ function renderMovies(){
 
         emptyMessage.hidden = movies.length > 0;
     })
+}
+
+function createRating(movie){
+    const ratingContainer = document.createElement("div");
+    ratingContainer.classList.add("rating");
+
+    for (let i = 1; i <= 5; i++){
+        const star = document.createElement("spam");
+        star.classList.add("star");
+        star.textContent = "★";
+
+        if (i <= movie.rating){
+            star.classList.add("active");
+        }
+
+        star.addEventListener("click", function (){
+            if (movie.rating === i){
+                movie.rating = 0;
+            }
+            else{
+                movie.rating = i;
+            }
+
+            saveMovies();
+            renderMovies();
+        });
+
+        ratingContainer.append(star);
+    }
+
+    return ratingContainer;
 }
 
 renderMovies();
