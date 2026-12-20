@@ -1,18 +1,18 @@
-body{
+body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-main{
+main {
     max-width: 1000px;
     margin: 40px auto;
 }
 
-input,select,button{
+input, select, button {
     padding: 10px;
     margin: 5px;
 }
 
-button{
+button {
     background-color: rgb(137, 221, 137);
     color: white;
     cursor: pointer;
@@ -20,7 +20,7 @@ button{
     border-radius: 6px;
 }
 
-.movie-card{
+.movie-card {
     padding: 10px;
     border: 1px solid black;
     border-radius: 6px;
@@ -29,4 +29,18 @@ button{
 
 [hidden] {
     display: none;
+}
+
+.star {
+    background: none;
+    border: none;
+    margin: 0;
+    padding: 0 2px;
+    font-size: 24px;
+    color: lightgray;
+    cursor: pointer;
+}
+
+.star.active {
+    color: gold;
 }
