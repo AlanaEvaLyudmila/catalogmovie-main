@@ -30,3 +30,17 @@ button{
 [hidden] {
     display: none;
 }
+
+.stars {
+    margin: 5px 0;
+}
+
+.star {
+    cursor: pointer;
+    color: #ccc;
+    font-size: 22px;
+}
+
+.star.active {
+    color: gold;
+}
