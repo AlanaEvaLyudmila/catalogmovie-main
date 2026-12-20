@@ -44,3 +44,63 @@ button {
 .star.active {
     color: gold;
 }
+
+.reviews {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.reviews-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reviews-header h4 {
+    margin: 5px 0;
+}
+
+.empty-reviews {
+    color: gray;
+    margin: 5px;
+}
+
+.review-list {
+    list-style: none;
+    margin: 5px 0;
+    padding: 0;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.review-item span {
+    overflow-wrap: anywhere;
+}
+
+.review-delete {
+    background-color: tomato;
+    margin: 0;
+    padding: 6px 10px;
+}
+
+.review-form {
+    display: flex;
+    align-items: center;
+}
+
+.review-form input {
+    flex: 1;
+}
+
+.review-form input.invalid {
+    border: 1px solid red;
+    outline: none;
+}
