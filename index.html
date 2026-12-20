@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MovieHub</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
-
 </head>
 <body>
     <main>
@@ -17,7 +16,7 @@
 
         <form id="movieForm">
             <input id="title" type="text" placeholder="Название фильма">
-            <input id="year" type="number" min="1800" max="2100">
+            <input id="year" type="number" min="1800" max="2100" placeholder="Год">
             <select id="genre">
                 <option value="Фэнтези">Фэнтези</option>
                 <option value="Драма">Драма</option>
@@ -26,6 +25,17 @@
             </select>
             <button type="submit">Добавить фильм</button>
         </form>
+
+        <h2>Мои подборки</h2>
+
+        <form id="collectionForm">
+            <input id="collectionName" type="text" placeholder="Название подборки">
+            <button type="submit">Создать подборку</button>
+        </form>
+        <p id="collectionError" class="error" hidden></p>
+
+        <div id="collectionList"></div>
+        <p id="emptyCollections">Подборок пока нет. Создайте первую!</p>
 
         <h2>Каталог фильмов</h2>
 
