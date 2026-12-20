@@ -209,7 +209,7 @@ function renderMovies(){
 
         card.append(title, info, deletebtn, watched, editBtn);
         card.append(createRating(movie));
-        addReviews(card);
+        addReviews(card, movie);
         addCollectionControls(movie, card);
 
         deletebtn.addEventListener("click",() => {
@@ -224,6 +224,7 @@ function renderMovies(){
 
         emptyMessage.hidden = movies.length > 0;
     })
+    renderStats();   
 }
 
 const RATING_PREFIX = "rating-";
@@ -262,6 +263,7 @@ function createRating(movie) {
     if (next) localStorage.setItem(storageKey, String(next));
     else localStorage.removeItem(storageKey);
     paint();
+    renderStats();
   };
 
   box.addEventListener("click", (e) => {
@@ -284,7 +286,9 @@ function createRating(movie) {
 }
 
 
-function addReviews(card) {
+const reviewsStore = {};  
+
+function addReviews(card, movie) {
   card.insertAdjacentHTML('beforeend', `
     <button class="reviews-toggle" type="button">Свернуть</button>
     <h4>Отзывы (<span class="reviews-count">0</span>)</h4>
@@ -302,9 +306,29 @@ function addReviews(card) {
     count.textContent = list.children.length;
   }
 
+  (reviewsStore[movie.id] || []).forEach(function (text) {
+    const li = document.createElement('li');
+    li.textContent = text;
+
+    const del = document.createElement('button');
+    del.textContent = '✕';
+    del.addEventListener('click', function () {
+      li.remove();
+      reviewsStore[movie.id] = reviewsStore[movie.id].filter(t => t !== text);
+      updateCount();
+      renderStats();
+    });
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+  updateCount();
+
   card.querySelector('.reviews-add').addEventListener('click', function () {
     const text = input.value.trim();
     if (text === '') return; 
+
+    if (!reviewsStore[movie.id]) reviewsStore[movie.id] = [];
+    reviewsStore[movie.id].push(text);
 
     const li = document.createElement('li');
     li.textContent = text;
@@ -313,13 +337,16 @@ function addReviews(card) {
     del.textContent = '✕';
     del.addEventListener('click', function () {
       li.remove();
+      reviewsStore[movie.id] = reviewsStore[movie.id].filter(t => t !== text);
       updateCount();
+      renderStats();
     });
     li.appendChild(del);
 
     list.prepend(li); 
     input.value = '';
     updateCount();
+    renderStats();
   });
 
   toggle.addEventListener('click', function () {
@@ -327,6 +354,7 @@ function addReviews(card) {
     toggle.textContent = list.classList.contains('hidden') ? 'Развернуть' : 'Свернуть';
   });
 }
+
 
 
 const collectionNameInput = document.querySelector("#collectionName");
@@ -442,6 +470,41 @@ function addCollectionControls(movie, card) {
 
   wrap.append(select, addBtn);
   card.append(wrap);
+}
+
+
+function renderStats() {
+  const statsBody = document.querySelector('#statsBody');
+  statsBody.innerHTML = "";
+
+  const genres = [...new Set(movies.map(m => m.genre))];
+
+  genres.forEach(function (genre) {
+    const genreMovies = movies.filter(m => m.genre === genre);
+
+    const rated = genreMovies
+      .map(m => parseInt(localStorage.getItem("rating-" + m.id), 10) || 0)
+      .filter(r => r > 0);
+
+    const avg = rated.length
+      ? (rated.reduce((sum, r) => sum + r, 0) / rated.length).toFixed(1)
+      : "—";
+
+    const reviewCount = genreMovies.reduce(function (sum, m) {
+      return sum + (reviewsStore[m.id] ? reviewsStore[m.id].length : 0);
+    }, 0);
+
+    const tr = document.createElement("tr");
+
+    [genre, String(genreMovies.length), String(rated.length), String(avg), String(reviewCount)]
+      .forEach(function (value) {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.append(td);
+      });
+
+    statsBody.append(tr);
+  });
 }
 
 renderMovies();
