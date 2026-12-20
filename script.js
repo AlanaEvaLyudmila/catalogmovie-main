@@ -11,10 +11,8 @@ const emptyMessage = document.querySelector("#emptyMessage");
 const searchInput = document.querySelector("#movieSearch");
 const genreFilter = document.querySelector("#genreFilter");
 const watchedFilter = document.querySelector("#watchedFilter");
-
 const ratingFilter = document.querySelector("#ratingFilter");
 const collectionFilter = document.querySelector("#collectionFilter");
-
 const resetButton = document.querySelector("#resetFilter");
 
 const collectionForm = document.querySelector("#collectionForm");
@@ -22,6 +20,9 @@ const collectionNameInput = document.querySelector("#collectionName");
 const collectionError = document.querySelector("#collectionError");
 const collectionList = document.querySelector("#collectionList");
 const emptyCollections = document.querySelector("#emptyCollections");
+
+const statsBody = document.querySelector("#statsBody");
+const genres = Array.from(genreInput.options).map(option => option.value);
 
 let editingMovie = null;
 
@@ -444,6 +445,39 @@ function createReviewsBlock(movie) {
     return box;
 }
 
+function renderStats(list) {
+    statsBody.innerHTML = "";
+
+    genres.forEach(function (genre) {
+        const genreMovies = list.filter(movie => movie.genre === genre);
+        const ratedMovies = genreMovies.filter(movie => movie.rating > 0);
+
+        let ratingSum = 0;
+        ratedMovies.forEach(function (movie) {
+            ratingSum += movie.rating;
+        });
+
+        let reviewsCount = 0;
+        genreMovies.forEach(function (movie) {
+            reviewsCount += movie.reviews.length;
+        });
+
+        const average = ratedMovies.length > 0
+            ? (ratingSum / ratedMovies.length).toFixed(1)
+            : "—";
+
+        const row = document.createElement("tr");
+
+        [genre, genreMovies.length, ratedMovies.length, average, reviewsCount].forEach(function (value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+        });
+
+        statsBody.append(row);
+    });
+}
+
 function renderMovies() {
     movieList.innerHTML = "";
 
@@ -562,6 +596,8 @@ function renderMovies() {
         card.append(title, info, ratingBox, deleteBtn, watched, editBtn, collectionPicker, reviewsBox);
         movieList.append(card);
     });
+
+    renderStats(filteredMovies);
 
     emptyMessage.hidden = movies.length > 0;
 }
