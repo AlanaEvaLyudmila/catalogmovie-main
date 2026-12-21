@@ -30,3 +30,30 @@ button{
 [hidden] {
     display: none;
 }
+
+
+.stars {
+  display: inline-flex;
+  flex-direction: row-reverse; 
+  gap: 4px;
+  margin-top: 8px;
+}
+.star {
+  font-size: 30px;
+  color: #c9c9d4; 
+  cursor: pointer;
+  user-select: none;
+  transition: transform .15s ease, color .15s ease;
+}
+.star:hover { transform: scale(1.2); }
+.star.active { color: #f5b301; } 
+.rating-hint {
+  font-size: 14px;
+  color: #777;
+  margin-left: 8px;
+}
+.hidden { display: none; }
+
+.collection-item { margin: 8px 0; }
+.collection-controls { display: flex; gap: 8px; margin-top: 8px; }
+
